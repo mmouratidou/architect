@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://architect-mind-map.netlify.app/sitemap.xml
+Sitemap: https://architect-personality-test.netlify.app/sitemap.xml

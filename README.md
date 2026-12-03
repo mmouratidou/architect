@@ -2,7 +2,7 @@
 
 Map the architecture of your mind. A 30-question self-reflection tool that draws on ten established psychology frameworks (Big Five, attachment theory, Schwartz values, defense mechanisms, Jungian shadow and more) and places you in one of 24 archetypes. Available in English and Greek.
 
-Live site: https://architect-mind-map.netlify.app
+Live site: https://architect-personality-test.netlify.app
 
 Designed and built by Maria Mouratidou.
 

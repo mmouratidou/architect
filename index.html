@@ -10,24 +10,24 @@
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="canonical" href="https://architect-mind-map.netlify.app/">
+<link rel="canonical" href="https://architect-personality-test.netlify.app/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ARCHITECT">
 <meta property="og:title" content="ARCHITECT: map the architecture of your mind">
 <meta property="og:description" content="30 questions. Ten psychology frameworks. One of 24 archetypes. Private by design: your answers never leave your device.">
-<meta property="og:image" content="https://architect-mind-map.netlify.app/og.png">
+<meta property="og:image" content="https://architect-personality-test.netlify.app/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:url" content="https://architect-mind-map.netlify.app/">
+<meta property="og:url" content="https://architect-personality-test.netlify.app/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ARCHITECT: map the architecture of your mind">
 <meta name="twitter:description" content="30 questions. Ten psychology frameworks. One of 24 archetypes. Private by design.">
-<meta name="twitter:image" content="https://architect-mind-map.netlify.app/og.png">
+<meta name="twitter:image" content="https://architect-personality-test.netlify.app/og.png">
 <link rel="stylesheet" href="/fonts/fonts.css">
-<link rel="alternate" hreflang="en" href="https://architect-mind-map.netlify.app/">
-<link rel="alternate" hreflang="el" href="https://architect-mind-map.netlify.app/el/">
-<link rel="alternate" hreflang="x-default" href="https://architect-mind-map.netlify.app/">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "ARCHITECT", "url": "https://architect-mind-map.netlify.app/", "description": "A free 30-question self-reflection test across ten psychology frameworks, including the Big Five, attachment theory and Schwartz values, with 24 archetypes. Runs entirely in the browser.", "applicationCategory": "LifestyleApplication", "operatingSystem": "Any", "inLanguage": ["en", "el"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "creator": {"@type": "Person", "name": "Maria Mouratidou"}}</script>
+<link rel="alternate" hreflang="en" href="https://architect-personality-test.netlify.app/">
+<link rel="alternate" hreflang="el" href="https://architect-personality-test.netlify.app/el/">
+<link rel="alternate" hreflang="x-default" href="https://architect-personality-test.netlify.app/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "ARCHITECT", "url": "https://architect-personality-test.netlify.app/", "description": "A free 30-question self-reflection test across ten psychology frameworks, including the Big Five, attachment theory and Schwartz values, with 24 archetypes. Runs entirely in the browser.", "applicationCategory": "LifestyleApplication", "operatingSystem": "Any", "inLanguage": ["en", "el"], "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "creator": {"@type": "Person", "name": "Maria Mouratidou"}}</script>
 <script src="/vendor/d3.min.js"></script>
 <style>
 :root{
@@ -2103,6 +2103,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('privdlg').classL
 window.addEventListener('load',()=>{if(location.hash==='#privacy')openPrivacy();});
 
 /* ================= SHARE CARD (v2) ================= */
+const ARCH_SLUG={"THE ARCHITECT": "architect", "THE ORACLE": "oracle", "THE SENTINEL": "sentinel", "THE CATALYST": "catalyst", "THE STRATEGIST": "strategist", "THE EMPATH": "empath", "THE MAVERICK": "maverick", "THE GUARDIAN": "guardian", "THE VISIONARY": "visionary", "THE ANCHOR": "anchor", "THE PHANTOM": "phantom", "THE DIPLOMAT": "diplomat", "THE FORGER": "forger", "THE WANDERER": "wanderer", "THE CONDUCTOR": "conductor", "THE SCHOLAR": "scholar", "THE FIREBRAND": "firebrand", "THE HEALER": "healer", "THE SOVEREIGN": "sovereign", "THE ALCHEMIST": "alchemist", "THE CARTOGRAPHER": "cartographer", "THE TEMPEST": "tempest", "THE LIGHTHOUSE": "lighthouse", "THE CIPHER": "cipher"};
+function archURL(){return location.origin+'/archetypes/'+(ARCH_SLUG[ST.arch.en]||'')+'/';}
 function cardWrap(ctx,text,maxW){const words=String(text).split(/\s+/),lines=[];let cur='';
  words.forEach(w=>{const t=cur?cur+' '+w:w;if(ctx.measureText(t).width>maxW&&cur){lines.push(cur);cur=w;}else cur=t;});if(cur)lines.push(cur);return lines;}
 async function makeCard(){
@@ -2144,7 +2146,7 @@ async function shareCard(){
   const fname='ARCHITECT-'+(ST.arch.en||'profile').replace(/[^A-Za-z]/g,'')+'.png';
   const file=new File([blob],fname,{type:'image/png'});
   if(navigator.canShare&&navigator.canShare({files:[file]})){
-   try{await navigator.share({files:[file],title:'ARCHITECT',text:T('My core architecture: '+ST.arch.en,'Η αρχιτεκτονική μου: '+ST.arch.gr)});}catch(_){}
+   try{await navigator.share({files:[file],title:'ARCHITECT',text:T('My core architecture: '+ST.arch.en+'. Find yours: ','Η αρχιτεκτονική μου: '+ST.arch.gr+'. Βρες τη δική σου: ')+archURL()});}catch(_){}
   }else{const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=fname;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);}
  }catch(e){console.warn(e);}
  btn.textContent=o;btn.disabled=false;
@@ -2161,7 +2163,7 @@ function buildShare(){
  H+=`<div style="padding-top:16px">
   <div class="share-card"><h3>${T('Share your result card','Μοιράσου την κάρτα σου')}</h3>
    <p>${T('An image of your archetype and seven dimensions, sized for stories and posts. It is drawn on your device and contains no written answers.','Μια εικόνα με την αρχιτεκτονική σου και τις επτά διαστάσεις, σε μέγεθος για stories και αναρτήσεις. Δημιουργείται στη συσκευή σου και δεν περιέχει γραπτές απαντήσεις.')}</p>
-   <button class="btn star" id="b-card">${T('Create card','Δημιούργησε κάρτα')}</button><img id="share-prev" alt="" style="display:none"></div>
+   <button class="btn star" id="b-card">${T('Create card','Δημιούργησε κάρτα')}</button> <a class="btn ghost" id="b-apage" target="_blank" rel="noopener" href="${archURL()}">${T('Your archetype page','Η σελίδα της αρχιτεκτονικής σου')}</a><img id="share-prev" alt="" style="display:none"></div>
   <div class="share-card"><h3>${T('Download your dossier','Κατέβασε τον φάκελό σου')}</h3>
    <p>${T('A single styled HTML page: your archetype, constellation, all seven dimensions, and your full written analysis — shadow included. Open it in any browser, print it to PDF, keep it.','Μία διαμορφωμένη σελίδα HTML: το αρχέτυπό σου, ο αστερισμός, και οι επτά διαστάσεις, και η πλήρης γραπτή ανάλυσή σου — μαζί με τη σκιά. Άνοιξέ την σε οποιονδήποτε browser, τύπωσέ την σε PDF, κράτησέ την.')}</p>
    <button class="btn" id="b-dl">${T('Download report','Λήψη αναφοράς')}</button></div>
