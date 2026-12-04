@@ -1,0 +1,15 @@
+# ARCHITECT: free psychology personality test
+
+> ARCHITECT is a free, private personality test by Architect Lab (founder: Maria Mouratidou, psychology student, Thessaloniki, Greece). It combines the Big Five personality traits, adult attachment style (anxiety and avoidance) and personal values into one of 24 archetypes. No sign-up; all processing happens in the browser and answers never leave the device. English and Greek. A 3-minute quick version (10 questions) and a full 30-question profile. Users can compare results with a friend through a short code. It is a self-reflection tool, not a clinical diagnosis.
+
+## Main pages
+- [Take the test](https://architect-personality-test.netlify.app/): free, no sign-up
+- [The 24 archetypes](https://architect-personality-test.netlify.app/archetypes/): descriptions of every archetype
+- [Greek version](https://architect-personality-test.netlify.app/el/): Ελληνικά
+- [Attachment styles explained](https://architect-personality-test.netlify.app/learn/attachment-styles/): evidence-based guide with references
+- [Press kit](https://architect-personality-test.netlify.app/press/): facts, logo, contact
+
+## Related
+- [ARCHITECT MIND](https://adhd-focus-flow-app.netlify.app/): free ADHD-friendly focus and study app by the same lab
+- [Source code](https://github.com/mmouratidou/architect)
+- Contact: architectlab.gr@gmail.com
