@@ -556,7 +556,7 @@ body.cursor-act #cursor{width:52px;height:52px;margin:-26px 0 0 -26px;border-col
   <p class="lede" data-i="introP1">Thirty questions, around twelve minutes, eight blocks. There are no right answers and no score to win — only signal. The more honestly you answer, the truer the map. Your progress saves on its own, so you can leave and return.</p>
   <div class="fwgrid" id="fwgrid"></div>
   <p class="lede" data-i="introP2">Each block draws on a validated instrument or an established theory. The Science tab in your results shows exactly how each one was used — and where the honest limits of a thirty-question self-report lie.</p>
-  <div style="margin-top:30px"><button class="btn" id="b-begin" data-i="begin">Begin assessment</button></div>
+  <div style="margin-top:30px;display:flex;flex-wrap:wrap;gap:12px;align-items:center"><button class="btn" id="b-begin" data-i="begin">Begin assessment</button><button class="btn ghost" id="b-quick">Quick version · 10 questions · 3 min</button></div><p class="lede" id="quick-note" style="font-size:13px;margin-top:10px;opacity:.75">The quick version gives you your archetype in about three minutes. You can add the remaining twenty questions afterwards for a sharper profile.</p>
  </div></div>
 </div>
 
@@ -1138,16 +1138,19 @@ function goTo(id){
 
 /* ================= PERSISTENCE ================= */
 const SK='arc4_state';
-function saveState(extra){try{localStorage.setItem(SK,JSON.stringify(Object.assign({lang:ST.lang,resp:ST.resp,qIdx:ST.qIdx,done:!!ST.scores,scores:ST.scores,archI:ST.archI},extra||{})));}catch(e){}}
+function saveState(extra){try{localStorage.setItem(SK,JSON.stringify(Object.assign({lang:ST.lang,quick:!!ST.quick,resp:ST.resp,qIdx:ST.qIdx,done:!!ST.scores,scores:ST.scores,archI:ST.archI},extra||{})));}catch(e){}}
 function loadState(){try{return JSON.parse(localStorage.getItem(SK)||'null');}catch(e){return null;}}
 function wipeState(){try{localStorage.removeItem(SK);}catch(e){}try{wipeAll();}catch(_){}}
 
 /* ================= QUIZ ENGINE ================= */
-function startQuiz(){ST.qIdx=0;renderQ();goTo('scr-quiz');}
+const QUICK_IDS=['q1','q2','q4','q5','q6','q7','q10','q15','q19','q22'];
+function QC(){return ST.quick?Q.find(q=>q.id===QUICK_IDS[ST.qIdx]):Q[ST.qIdx];}
+function QL(){return ST.quick?QUICK_IDS.length:Q.length;}
+function startQuiz(quick){ST.quick=!!quick;ST.qIdx=0;renderQ();goTo('scr-quiz');}
 function renderQ(){
- const q=Q[ST.qIdx],body=$('qbody');
- $('qcount').textContent=String(ST.qIdx+1).padStart(2,'0')+' / 30';
- $('qfill').style.width=((ST.qIdx)/Q.length*100)+'%';
+ const q=QC(),body=$('qbody');
+ $('qcount').textContent=String(ST.qIdx+1).padStart(2,'0')+' / '+QL();
+ $('qfill').style.width=((ST.qIdx)/QL()*100)+'%';
  let h=`<div class="qblock">${T('BLOCK','ΕΝΟΤΗΤΑ')} ${q.b+1}/8 — <b>${esc(T(BLOCKS[q.b][0],BLOCKS[q.b][1]))}</b></div>
  <div class="qtext">${esc(T(q.en,q.gr))}</div>`;
  const v=ST.resp[q.id];
@@ -1184,35 +1187,35 @@ function renderQ(){
  }
  h+=`<div class="qnav">
   <button class="btn ghost sm" id="b-prev" ${ST.qIdx===0?'disabled':''}>← ${T(L.back[0],L.back[1])}</button>
-  <button class="btn sm" id="b-next" disabled>${ST.qIdx===Q.length-1?T(L.finish[0],L.finish[1]):T(L.next[0],L.next[1])+' →'}</button></div>`;
+  <button class="btn sm" id="b-next" disabled>${ST.qIdx===QL()-1?T(L.finish[0],L.finish[1]):T(L.next[0],L.next[1])+' →'}</button></div>`;
  body.innerHTML=h;
  if(q.t==='ranking')buildRank(q);
  if(q.t==='open'){const ta=$('ta');const upd=()=>{const w=ta.value.trim()?ta.value.trim().split(/\s+/).length:0;
    $('wc').textContent=w+' '+T(L.words[0],L.words[1])+' · '+q.min+' '+T(L.sugg[0],L.sugg[1]);ST.resp[q.id]=ta.value;refreshNext();};
   ta.addEventListener('input',upd);upd();}
  body.querySelectorAll('.bdot').forEach(b=>b.addEventListener('click',()=>{
-  const q2=Q[ST.qIdx];if(!Array.isArray(ST.resp[q2.id]))ST.resp[q2.id]=Array(q2.items.length).fill(null);
+  const q2=QC();if(!Array.isArray(ST.resp[q2.id]))ST.resp[q2.id]=Array(q2.items.length).fill(null);
   ST.resp[q2.id][+b.dataset.bi]=+b.dataset.bv;
   body.querySelectorAll(`.bdot[data-bi="${b.dataset.bi}"]`).forEach(o=>o.classList.remove('on'));
   b.classList.add('on');refreshNext();}));
  body.querySelectorAll('[data-fw]').forEach(inp=>inp.addEventListener('input',()=>{
-  const q2=Q[ST.qIdx];if(!Array.isArray(ST.resp[q2.id]))ST.resp[q2.id]=['','','','',''];
+  const q2=QC();if(!Array.isArray(ST.resp[q2.id]))ST.resp[q2.id]=['','','','',''];
   ST.resp[q2.id][+inp.dataset.fw]=inp.value.trim();refreshNext();}));
  body.querySelectorAll('[data-oi]').forEach(b=>b.addEventListener('click',()=>{
-  ST.resp[Q[ST.qIdx].id]=+b.dataset.oi;
+  ST.resp[QC().id]=+b.dataset.oi;
   body.querySelectorAll('[data-oi]').forEach(o=>o.classList.remove('on'));b.classList.add('on');refreshNext();}));
  body.querySelectorAll('[data-mi]').forEach(b=>b.addEventListener('click',()=>{
-  const q2=Q[ST.qIdx];let a=ST.resp[q2.id]||[];const i=+b.dataset.mi;
+  const q2=QC();let a=ST.resp[q2.id]||[];const i=+b.dataset.mi;
   if(a.includes(i)){a=a.filter(x=>x!==i);b.classList.remove('on');}
   else if(a.length<q2.max){a=a.concat(i);b.classList.add('on');}
   ST.resp[q2.id]=a;refreshNext();}));
  body.querySelectorAll('[data-yn]').forEach(b=>b.addEventListener('click',()=>{
-  ST.resp[Q[ST.qIdx].id]=b.dataset.yn==='1';
+  ST.resp[QC().id]=b.dataset.yn==='1';
   body.querySelectorAll('[data-yn]').forEach(o=>o.classList.remove('on'));b.classList.add('on');refreshNext();}));
  $('b-prev').addEventListener('click',()=>{if(ST.qIdx>0){ST.qIdx--;renderQ();$('quiz-scroll').scrollTop=0;}});
  $('b-next').addEventListener('click',()=>{
-  if(!isAnswered(Q[ST.qIdx]))return;saveState();
-  if(ST.qIdx===Q.length-1){compile();}else{ST.qIdx++;renderQ();$('quiz-scroll').scrollTop=0;}});
+  if(!isAnswered(QC()))return;saveState();
+  if(ST.qIdx===QL()-1){compile();}else{ST.qIdx++;renderQ();$('quiz-scroll').scrollTop=0;}});
  refreshNext();
 }
 function buildRank(q){
@@ -1237,7 +1240,7 @@ function isAnswered(q){const v=ST.resp[q.id];
  if(q.t==='ranking')return Array.isArray(v);
  if(q.t==='yesno')return typeof v==='boolean';
  return false;}
-function refreshNext(){const b=$('b-next');if(b)b.disabled=!isAnswered(Q[ST.qIdx]);}
+function refreshNext(){const b=$('b-next');if(b)b.disabled=!isAnswered(QC());}
 
 /* ================= SCORING ================= */
 function avg7(vals){return vals.length?vals.reduce((a,b)=>a+b,0)/vals.length:4;}
@@ -2279,7 +2282,8 @@ document.addEventListener('DOMContentLoaded',()=>{
  // wire landing
  $('b-init').onclick=()=>goTo('scr-lang');
  document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{ST.lang=b.dataset.lang;applyLang();fwGrid();goTo('scr-intro');});
- $('b-begin').onclick=()=>startQuiz();
+ $('b-begin').onclick=()=>startQuiz(false);
+ $('b-quick').onclick=()=>startQuiz(true);
  $('b-save').onclick=()=>{saveState();goTo('scr-land');
   $('b-resume').style.display='inline-flex';};
  $('b-enter').onclick=()=>{goTo('scr-app');initApp();};
@@ -2297,7 +2301,7 @@ document.addEventListener('DOMContentLoaded',()=>{
    ST.resp={};ST.scores=null;ST.nodes=[];ST.links=[];}
  }
  if(saved&&saved.resp&&typeof saved.qIdx==='number'){
-  ST.resp=saved.resp;ST.qIdx=saved.qIdx;$('b-resume').style.display='inline-flex';
+  ST.resp=saved.resp;ST.qIdx=saved.qIdx;ST.quick=!!saved.quick;$('b-resume').style.display='inline-flex';
   $('b-resume').onclick=()=>{applyLang();renderQ();goTo('scr-quiz');};
  }
  if(hp){ST.pendingPartner=hp;
@@ -2340,6 +2344,63 @@ document.addEventListener('DOMContentLoaded',()=>{
 });
 
 
+</script>
+
+<script>
+(function(){
+ function L2(en,gr){return (typeof T==='function')?T(en,gr):en;}
+ // bilingual labels for the new controls
+ if(typeof applyLang==='function'){const _al=applyLang;applyLang=function(){_al();
+  const b=document.getElementById('b-quick');if(b)b.textContent=L2('Quick version · 10 questions · 3 min','Γρήγορη εκδοχή · 10 ερωτήσεις · 3 λεπτά');
+  const n=document.getElementById('quick-note');if(n)n.textContent=L2('The quick version gives you your archetype in about three minutes. You can add the remaining twenty questions afterwards for a sharper profile.','Η γρήγορη εκδοχή σου δίνει την αρχιτεκτονική σου σε περίπου τρία λεπτά. Μπορείς μετά να προσθέσεις τις υπόλοιπες είκοσι ερωτήσεις για πιο καθαρό προφίλ.');};}
+ // 9:16 story card: the post card centred on a tall canvas
+ window.makeStoryCard=async function(){
+  const card=await makeCard();const W=1080,H=1920,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  const g=x.createRadialGradient(W*.5,H*.4,40,W*.5,H*.5,H*.8);g.addColorStop(0,'#04241a');g.addColorStop(1,'#000603');
+  x.fillStyle=g;x.fillRect(0,0,W,H);
+  const top=Math.round((H-card.height)/2)-40;x.drawImage(card,0,top);
+  x.textBaseline='top';x.fillStyle='#00ff9c';x.font='800 40px "Exo 2", Inter, sans-serif';
+  const q=L2('Which one are you?','Εσύ ποια είσαι;');x.fillText(q,(W-x.measureText(q).width)/2,top-110);
+  x.fillStyle='#5fae8a';x.font='500 26px "JetBrains Mono", monospace';
+  const f=L2('Free · private · no sign-up','Δωρεάν · ιδιωτικό · χωρίς εγγραφή');x.fillText(f,(W-x.measureText(f).width)/2,top+card.height+50);
+  return c;};
+ async function shareCanvas(c,suffix){
+  const blob=await new Promise(r=>c.toBlob(r,'image/png'));
+  const prev=document.getElementById('share-prev');if(prev){prev.src=URL.createObjectURL(blob);prev.style.display='block';}
+  const fname='ARCHITECT-'+((ST.arch&&ST.arch.en)||'profile').replace(/[^A-Za-z]/g,'')+suffix+'.png';
+  const file=new File([blob],fname,{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'ARCHITECT',text:L2('Which one are you? ','Εσύ ποια είσαι; ')+archURL()});}catch(_){}}
+  else{const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=fname;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);}
+ }
+ function compareLink(){const code=myCode();
+  const ok=!!(location.origin&&location.origin!=='null'&&/^https?:/.test(String(location.origin)));
+  return (ok?location.origin+location.pathname:'https://architect-personality-test.netlify.app/')+'#s='+code;}
+ if(typeof buildShare==='function'){const _bs=buildShare;buildShare=function(){_bs();
+  const cardBtn=document.getElementById('b-card');
+  if(cardBtn&&!document.getElementById('b-story')){
+   const sb=document.createElement('button');sb.className='btn';sb.id='b-story';sb.style.marginLeft='8px';
+   sb.textContent=L2('Story size (9:16)','Μέγεθος story (9:16)');
+   sb.onclick=async()=>{sb.disabled=true;try{await shareCanvas(await makeStoryCard(),'-story');}catch(e){console.warn(e);}sb.disabled=false;};
+   cardBtn.insertAdjacentElement('afterend',sb);}
+  const body=document.getElementById('shr-body');
+  if(body&&!document.getElementById('b-cmp')){
+   const d=document.createElement('div');d.className='share-card';
+   d.innerHTML='<h3>'+L2('Compare with a friend','Σύγκρινε με έναν φίλο')+'</h3><p>'+L2('Send this link. When your friend finishes the test, you both see how your maps fit: overlaps, gaps and friction points. Only a short code travels; no answers.','Στείλε αυτόν τον σύνδεσμο. Όταν ο φίλος σου τελειώσει το τεστ, βλέπετε και οι δύο πώς ταιριάζουν οι χάρτες σας: κοινά, κενά, σημεία τριβής. Ταξιδεύει μόνο ένας σύντομος κωδικός, όχι απαντήσεις.')+'</p><button class="btn star" id="b-cmp">'+L2('Send compare link','Στείλε σύνδεσμο σύγκρισης')+'</button>';
+   const first=body.querySelector('.share-card');if(first)first.insertAdjacentElement('afterend',d);else body.appendChild(d);
+   const b=document.getElementById('b-cmp');
+   b.onclick=async()=>{const link=compareLink();const text=L2('I just mapped my psychology on ARCHITECT ('+ST.arch.en+'). Take it and see how we fit: ','Χαρτογράφησα την ψυχολογία μου στο ARCHITECT ('+ST.arch.gr+'). Κάν’ το κι εσύ να δούμε πώς ταιριάζουμε: ');
+    if(navigator.share){try{await navigator.share({title:'ARCHITECT',text:text,url:link});return;}catch(_){}}
+    try{await navigator.clipboard.writeText(text+link);const o=b.textContent;b.textContent=L2('Link copied','Αντιγράφηκε');setTimeout(()=>b.textContent=o,1600);}catch(_){prompt('Copy',link);}};
+  }};}
+ // after a quick run: offer the full profile
+ if(typeof initApp==='function'){const _ia=initApp;initApp=function(){_ia();
+  if(!ST.quick)return;
+  ['ins-body','shr-body'].forEach(id=>{const host=document.getElementById(id);if(!host||host.querySelector('.quick-up'))return;
+   const d=document.createElement('div');d.className='share-card quick-up';d.style.borderColor='rgba(0,255,156,.45)';
+   d.innerHTML='<h3>'+L2('This is your quick result','Αυτό είναι το γρήγορο αποτέλεσμά σου')+'</h3><p>'+L2('Ten questions give a first sketch. Add the other twenty (about nine minutes) for your attachment detail, shadow and values, and a sharper archetype.','Δέκα ερωτήσεις δίνουν ένα πρώτο σκίτσο. Πρόσθεσε τις άλλες είκοσι (περίπου εννέα λεπτά) για δεσμό, σκιά, αξίες και πιο καθαρή αρχιτεκτονική.')+'</p><button class="btn star">'+L2('Complete the full profile','Ολοκλήρωσε το πλήρες προφίλ')+'</button>';
+   d.querySelector('button').onclick=()=>{startQuiz(false);};
+   host.insertBefore(d,host.firstChild);});};}
+})();
 </script>
 </body>
 </html>
