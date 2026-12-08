@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://architectlab-gr.netlify.app/sitemap.xml
+Sitemap: https://architect-personality-test.netlify.app/sitemap.xml
+Sitemap: https://adhd-focus-flow-app.netlify.app/sitemap.xml

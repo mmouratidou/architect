@@ -1,0 +1,59 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Not found | Architect Lab</title><meta name="robots" content="noindex"><link rel="icon" href="/favicon.svg"><style>
+@font-face{font-family:'Exo 2';font-weight:700;font-display:swap;src:url(/fonts/exo-2-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Exo 2';font-weight:800;font-display:swap;src:url(/fonts/exo-2-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-weight:400;font-display:swap;src:url(/fonts/inter-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-weight:600;font-display:swap;src:url(/fonts/inter-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-weight:400;font-display:swap;src:url(/fonts/inter-greek-400-normal.woff2) format('woff2');unicode-range:U+0370-03FF,U+1F00-1FFF}
+@font-face{font-family:'Inter';font-weight:600;font-display:swap;src:url(/fonts/inter-greek-600-normal.woff2) format('woff2');unicode-range:U+0370-03FF,U+1F00-1FFF}
+@font-face{font-family:'JetBrains Mono';font-weight:500;font-display:swap;src:url(/fonts/jetbrains-mono-latin-500-normal.woff2) format('woff2')}
+:root{--ink:#000603;--ink2:#03150c;--line:rgba(0,255,156,.16);--line2:rgba(0,255,156,.34);--paper:#e9fff4;--bone:#F4F1EA;--dim:#7fbfa0;--faint:#2f6b53;--acc:#00ff9c;--acc2:#5affbe;--star:#31e6ff;--disp:'Exo 2','Segoe UI',system-ui,sans-serif;--body:'Inter',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--paper);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;
+ background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(ellipse 70% 50% at 50% 0%,rgba(0,255,156,.10),transparent 70%),linear-gradient(180deg,transparent 40%,var(--ink) 95%);pointer-events:none;z-index:0}
+a{color:inherit}
+.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 24px}
+header{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:var(--disp);font-weight:800;letter-spacing:.02em;font-size:19px;color:var(--bone)}
+.brand svg{width:30px;height:30px;color:var(--bone)}
+nav{display:flex;gap:22px;align-items:center;font-size:14px}
+nav a{text-decoration:none;color:var(--dim)} nav a:hover{color:var(--acc)}
+.lang{font-family:var(--mono);border:1px solid var(--line2);padding:4px 9px;border-radius:4px;color:var(--acc)!important}
+.hero{padding:96px 0 72px}
+.kicker{font-family:var(--mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+h1{font-family:var(--disp);font-weight:800;font-size:clamp(40px,7vw,76px);line-height:1.02;letter-spacing:-.02em;margin:18px 0 22px;color:var(--bone);max-width:13ch}
+h1 em{font-style:normal;color:var(--acc)}
+.lead{font-size:clamp(18px,2.2vw,21px);color:var(--dim);max-width:46ch}
+.ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+.btn{display:inline-block;text-decoration:none;font-weight:600;padding:13px 22px;border-radius:6px;border:1px solid var(--acc);font-size:15px}
+.btn.primary{background:var(--acc);color:var(--ink)} .btn.primary:hover{background:var(--acc2)}
+.btn.ghost{color:var(--acc)} .btn.ghost:hover{background:rgba(0,255,156,.08)}
+section{padding:64px 0;border-top:1px solid var(--line)}
+h2{font-family:var(--disp);font-weight:800;font-size:clamp(28px,4vw,40px);color:var(--bone);letter-spacing:-.01em}
+.sub{color:var(--dim);margin-top:10px;max-width:60ch}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px;margin-top:36px}
+.card{background:linear-gradient(180deg,rgba(0,255,156,.06),rgba(0,255,156,.015));border:1px solid var(--line2);border-radius:10px;padding:30px;display:flex;flex-direction:column}
+.card .tag{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--star)}
+.card h3{font-family:var(--disp);font-weight:800;font-size:30px;color:var(--bone);margin:8px 0 12px;letter-spacing:.01em}
+.card p{color:var(--paper);opacity:.88}
+.card ul{list-style:none;margin:18px 0 22px}
+.card li{padding:7px 0 7px 22px;position:relative;border-bottom:1px dashed var(--line);font-size:15px}
+.card li::before{content:"";position:absolute;left:2px;top:15px;width:8px;height:8px;background:var(--acc);border-radius:50%}
+.card .btn{align-self:flex-start;margin-top:auto}
+.meta{font-family:var(--mono);font-size:12px;color:var(--faint);margin-top:12px;letter-spacing:.04em}
+.more{margin-top:18px;font-size:14px;display:flex;flex-wrap:wrap;gap:8px 16px}
+.more a{color:var(--dim);text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:3px} .more a:hover{color:var(--acc)}
+.pr{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;margin-top:32px}
+.pr div{border-left:2px solid var(--acc);padding:4px 0 4px 18px}
+.pr h3{font-family:var(--disp);font-size:20px;color:var(--bone);margin-bottom:8px}
+.pr p{color:var(--dim);font-size:15.5px}
+.about{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:start}
+.about p{color:var(--dim);margin-top:16px;max-width:62ch}
+.contact{font-family:var(--mono);font-size:14px;display:flex;flex-direction:column;gap:10px;min-width:230px}
+.contact a{color:var(--acc);text-decoration:none} .contact a:hover{text-decoration:underline}
+.contact span{color:var(--faint);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+footer{padding:36px 0 48px;border-top:1px solid var(--line);color:var(--faint);font-size:13px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media (max-width:700px){nav a:not(.lang){display:none}.hero{padding:56px 0 48px}.about{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body><div class="wrap"><section class="hero" style="border-top:0"><p class="kicker">404</p><h1>This page doesn't exist.</h1><p class="lead">The tools are one click away.</p><div class="ctas"><a class="btn primary" href="/">Architect Lab home</a><a class="btn ghost" href="https://architect-personality-test.netlify.app/">ARCHITECT</a><a class="btn ghost" href="https://adhd-focus-flow-app.netlify.app/">ARCHITECT MIND</a></div></section></div></body></html>
