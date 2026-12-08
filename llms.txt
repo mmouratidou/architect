@@ -12,4 +12,4 @@
 ## Related
 - [ARCHITECT MIND](https://mind.architectlab.app/): free ADHD-friendly focus and study app by the same lab
 - [Source code](https://github.com/mmouratidou/architect)
-- Contact: architectlab.gr@gmail.com
+- Contact: hello@architectlab.app
