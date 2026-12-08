@@ -3,14 +3,14 @@
 > Architect Lab (Thessaloniki, Greece, founded 2026 by Maria Mouratidou) builds free, privacy-first tools for understanding your own mind, grounded in psychological science and built with AI. No sign-up; nothing leaves the user's browser.
 
 ## Tools
-- [ARCHITECT](https://architect-personality-test.netlify.app/): free 30-question personality assessment across ten psychology frameworks (Big Five, attachment, values, defences and more) with 24 archetypes. English and Greek.
-- [ARCHITECT MIND](https://adhd-focus-flow-app.netlify.app/): free ADHD-friendly focus and study app: state check-in, matched sessions, focus timer and sound, cognitive training, progress stored locally with encrypted backup.
+- [ARCHITECT](https://personality.architectlab.app/): free 30-question personality assessment across ten psychology frameworks (Big Five, attachment, values, defences and more) with 24 archetypes. English and Greek.
+- [ARCHITECT MIND](https://mind.architectlab.app/): free ADHD-friendly focus and study app: state check-in, matched sessions, focus timer and sound, cognitive training, progress stored locally with encrypted backup.
 
 ## Links
-- [Archetypes](https://architect-personality-test.netlify.app/archetypes/)
-- [Attachment styles guide](https://architect-personality-test.netlify.app/learn/attachment-styles/)
-- [ADHD study app](https://adhd-focus-flow-app.netlify.app/adhd-study-app/)
-- [ADHD focus timer](https://adhd-focus-flow-app.netlify.app/adhd-focus-timer/)
+- [Archetypes](https://personality.architectlab.app/archetypes/)
+- [Attachment styles guide](https://personality.architectlab.app/learn/attachment-styles/)
+- [ADHD study app](https://mind.architectlab.app/adhd-study-app/)
+- [ADHD focus timer](https://mind.architectlab.app/adhd-focus-timer/)
 - [LinkedIn](https://www.linkedin.com/company/architectlab-gr)
 
 Contact: architectlab.gr@gmail.com

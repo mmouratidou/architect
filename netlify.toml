@@ -24,9 +24,9 @@
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
-# The /lab folder is the Architect Lab hub, deployed separately to architect-lab.netlify.app
+# The /lab folder is the Architect Lab hub, deployed separately to architectlab.app
 [[redirects]]
   from = "/lab/*"
-  to = "https://architect-lab.netlify.app/:splat"
+  to = "https://architectlab.app/:splat"
   status = 301
   force = true
